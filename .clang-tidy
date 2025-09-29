@@ -1,0 +1,64 @@
+---
+Checks: >
+    clang-analyzer-*,
+    cppcoreguidelines-*,
+    modernize-*,
+    performance-*,
+    readability-*,
+    misc-*,
+    bugprone-*,
+    google-global-names-in-headers,
+    -hicpp-*,
+    -modernize-use-trailing-return-type,
+    -misc-unused-parameters,
+    -misc-no-recursion,
+    -misc-non-private-member-variables-in-classes,
+    -misc-include-cleaner,
+    -modernize-avoid-c-arrays,
+    -readability-magic-numbers,
+    -readability-avoid-const-params-in-decls,
+    -readability-identifier-length,
+    -bugprone-narrowing-conversions,
+    -cppcoreguidelines-avoid-magic-numbers,
+    -cppcoreguidelines-non-private-member-variables-in-classes,
+    -cppcoreguidelines-avoid-c-arrays,
+    -cppcoreguidelines-narrowing-conversions,
+    -cppcoreguidelines-init-variables,
+    -readability-redundant-member-init,
+    -readability-redundant-access-specifiers,
+    -readability-braces-around-statements,
+    -bugprone-easily-swappable-parameters,
+
+WarningsAsErrors: ""
+HeaderFilterRegex: ""
+FormatStyle: none
+
+CheckOptions:
+    - key: performance-for-range-copy.WarnOnAllAutoCopies
+      value: true
+    - key: performance-inefficient-string-concatenation.StrictMode
+      value: true
+    - key: readability-identifier-naming.ClassCase
+      value: CamelCase
+    - key: readability-identifier-naming.StructCase
+      value: CamelCase
+    - key: readability-identifier-naming.ConceptCase
+      value: CamelCase
+    - key: readability-identifier-naming.EnumCase
+      value: CamelCase
+    - key: readability-identifier-naming.FunctionCase
+      value: CamelCase
+    - key: readability-identifier-naming.VariableCase
+      value: lower_case
+    - key: readability-identifier-naming.ConstantParameterCase
+      value: lower_case
+    - key: readability-identifier-naming.GlobalVariableCase
+      value: lower_case
+    - key: readability-identifier-naming.EnumConstantCase
+      value: CamelCase
+    - key: readability-identifier-naming.MacroDefinitionCase
+      value: UPPER_CASE
+    - key: google-readability-namespace-comments.SpacesBeforeComments
+      value: "2"
+    - key: cppcoreguidelines-explicit-virtual-functions.IgnoreDestructors
+      value: true
