@@ -7,3 +7,4 @@ file(
 include(${CMAKE_CURRENT_BINARY_DIR}/cmake/CPM.cmake)
 
 CPMAddPackage("gh:fmtlib/fmt#12.0.0")
+

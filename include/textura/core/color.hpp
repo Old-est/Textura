@@ -1,25 +1,27 @@
 #pragma once
 
 #include <cstdint>
-namespace textura::core {
+namespace textura {
 
-struct Color {
-    constexpr Color(std::uint8_t r, std::uint8_t g, std::uint8_t b) noexcept
-        : r(r), g(g), b(b) {}
+class Color {
+public:
+    Color() noexcept = default;
+    Color(std::uint8_t red, std::uint8_t green, std::uint8_t blue, std::uint8_t alpha) noexcept
+        : red_(red), green_(green), blue_(blue), alpha_(alpha) {}
 
-    constexpr Color(std::uint32_t hex_code) noexcept
-        : r((hex_code >> 16) & 0xFF)
-        , g((hex_code >> 8) & 0xFF)
-        , b(hex_code & 0xFF) {}
+    static Color RGB(std::uint8_t red, std::uint8_t green, std::uint8_t blue) noexcept;
+    static Color RGBA(std::uint8_t red, std::uint8_t green, std::uint8_t blue, std::uint8_t alpha) noexcept;
 
-    std::uint8_t r{}, g{}, b{};
+public:
+    std::uint8_t red_;
+    std::uint8_t green_;
+    std::uint8_t blue_;
+    std::uint8_t alpha_;
 };
 
-}   // namespace textura::core
-
-namespace textura::literals {
-
-constexpr textura::core::Color operator""_rgb(unsigned long long int hex_code) {
-    return hex_code;
+namespace literals {
+inline Color operator""_rgb(unsigned long long color) {
+    return Color::RGB(color >> 16, (color >> 8) & 0xFF, color & 0xFF);
 }
-}   // namespace textura::literals
+}   // namespace literals
+}   // namespace textura
